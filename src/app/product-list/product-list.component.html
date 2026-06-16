@@ -1,0 +1,62 @@
+<div class="product-container">
+  <header class="catalog-header">
+    <h2>Product Inventory</h2>
+
+    <div class="controls-row">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          placeholder="Search by name or category..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearchChange()"
+        />
+      </div>
+
+      <div class="sort-box">
+        <label for="sortDate">Sort by:</label>
+        <select id="sortDate" [(ngModel)]="sortByDateOrder" (change)="onSortChange()">
+          <option value="newest">Date: Newest First</option>
+          <option value="oldest">Date: Oldest First</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="product-content">
+    <div class="table-responsive">
+      <table class="product-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of filteredProducts; track product.product_ID) {
+            <tr>
+              <td class="id-col">#{{ product.product_ID }}</td>
+              <td>
+                <img [src]="product.image" [alt]="product.product_name" class="product-img" />
+              </td>
+              <td class="name-col">{{ product.product_name }}</td>
+              <td><span class="category-badge">{{ product.category }}</span></td>
+              <td [class.out-of-stock]="product.quantity === 0">
+                {{ product.quantity }} pcs
+              </td>
+              <td class="price-col">${{ product.price | number:'1.2-2' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="no-results">No products found matching your criteria.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
